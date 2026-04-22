@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tumor Microenvironment — U54 Educational Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, #fff5f5 0%, var(--cream) 100%); }
+    .section-label { color: var(--coral); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">U54</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="immune.html">Immune System</a></li>
+        <li><a href="tme.html" class="active">Tumor Microenvironment</a></li>
+        <li><a href="therapy.html">Immunotherapy</a></li>
+        <li><a href="modeling.html">Modeling</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html">Home</a>
+      <a href="immune.html">Immune System</a>
+      <a href="tme.html">Tumor Microenvironment</a>
+      <a href="therapy.html">Immunotherapy</a>
+      <a href="modeling.html">Modeling</a>
+      <a href="references.html">References</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="section-label reveal">Chapter 02</div>
+        <h1 class="reveal">Tumor Microenvironment</h1>
+        <p class="reveal">Cancer doesn't grow in isolation. It actively reshapes the tissues around it — creating a complex, ever-changing ecosystem designed to protect and sustain the tumor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+
+      <div class="content-block reveal">
+        <h2>What is the tumor microenvironment (TME)?</h2>
+        <p>When a tumor grows, it doesn't just occupy space — it transforms its surroundings. The tumor microenvironment (TME) is the collection of cells, blood vessels, immune cells, connective tissue, and chemical signals that exist within and around a tumor.</p>
+        <p>Far from being a passive backdrop, the TME is an active participant in cancer progression. It influences how fast a tumor grows, how well it evades the immune system, and how likely it is to spread (metastasize) to other parts of the body.</p>
+        <div class="highlight-box" style="background: var(--coral-light); border-left-color: var(--coral);">
+          <p style="color: var(--coral-dark);">Understanding the TME is one of the hottest areas in cancer research — because if we can disrupt the tumor's support system, we may be able to stop it from growing even if we can't destroy every cancer cell directly.</p>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>What's inside the TME?</h2>
+        <p>The TME is made up of several distinct components that interact constantly:</p>
+        <div class="term-grid">
+          <div class="term-card">
+            <div class="term-name">Immune Cells</div>
+            <div class="term-def">T cells, macrophages, and NK cells are present — but tumors often reprogram them to be less effective or even tumor-supportive.</div>
+          </div>
+          <div class="term-card">
+            <div class="term-name">Blood Vessels</div>
+            <div class="term-def">Tumors secrete signals that grow new blood vessels (angiogenesis) to feed themselves nutrients and oxygen.</div>
+          </div>
+          <div class="term-card">
+            <div class="term-name">Connective Tissue</div>
+            <div class="term-def">A dense scaffold of collagen and other proteins creates physical barriers that block immune cells from reaching tumor cells.</div>
+          </div>
+          <div class="term-card">
+            <div class="term-name">Signaling Molecules</div>
+            <div class="term-def">Cytokines and growth factors released by tumor cells bias the local environment toward immunosuppression and rapid cell growth.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>Key genes: SOX10 and KDM5B</h2>
+        <p>Two genes are central to the research in this program — both visible in the spatial imaging data studied by the U54 team:</p>
+
+        <div class="two-col">
+          <div class="compare-card compare-card--teal">
+            <h4>SOX10</h4>
+            <p>A transcription factor that regulates the growth and survival of melanocytes — the cells that become melanoma. Its presence in tumor imaging marks melanoma-lineage cells. In spatial images, SOX10-expressing cells appear as <strong>red specks</strong>.</p>
+          </div>
+          <div class="compare-card compare-card--coral">
+            <h4>KDM5B</h4>
+            <p>A histone demethylase that controls which parts of DNA are "readable." It plays a role in cancer cell plasticity — the ability of cancer cells to shift between different states. KDM5B-expressing cells appear as <strong>green specks</strong> in spatial imaging.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 1.5rem;">One of the striking findings from this research: the spatial orientation of cells expressing SOX10 versus KDM5B <em>shifts over time</em> in response to treatment. Each individual speck in these images represents a single cell within the tumor — the patterns they form reveal how tumors evolve.</p>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>The H&amp;E imaging technique</h2>
+        <p>Many of the tumor images you'll encounter in this program use Hematoxylin and Eosin (H&amp;E) staining — one of the most common techniques in pathology. Hematoxylin stains cell nuclei a deep blue-purple, while Eosin stains the surrounding tissue pink. Together, they reveal the structural organization of tissue under a microscope.</p>
+        <p>When combined with fluorescent markers for specific genes like SOX10 and KDM5B, scientists can map not just <em>what</em> cells are in a tumor, but <em>where</em> they are relative to each other — a field called spatial transcriptomics.</p>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>Why does all this matter?</h2>
+        <p>The TME is one reason cancer is so hard to treat. A drug that kills tumor cells in a lab dish may fail in a real patient because the TME protects the tumor, or because it disables the very immune cells that the treatment relies on.</p>
+        <p>This is why modern research increasingly targets not just cancer cells, but the entire ecosystem around them — reshaping the TME to make tumors more vulnerable to both immune attacks and targeted therapies.</p>
+        <div class="highlight-box" style="background: var(--amber-light); border-left-color: var(--amber);">
+          <p style="color: var(--amber-dark);">Key reference: Anderson NM, Simon MC. <em>The tumor microenvironment.</em> Curr Biol. 2020;30(16):R921-R925.</p>
+        </div>
+      </div>
+
+      <a href="therapy.html" class="next-section reveal">
+        <div>
+          <div class="next-label">Next chapter</div>
+          <div class="next-title">Immunotherapy</div>
+        </div>
+        <div class="next-arrow">→</div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">U54</div>
+        <nav class="footer-nav">
+          <a href="../index.html">Home</a>
+          <a href="immune.html">Immune System</a>
+          <a href="tme.html">Tumor Microenvironment</a>
+          <a href="therapy.html">Immunotherapy</a>
+          <a href="modeling.html">Modeling</a>
+          <a href="references.html">References</a>
+        </nav>
+        <p class="footer-credit">U54 Educational Experience · NCI Grant U54CA274509</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

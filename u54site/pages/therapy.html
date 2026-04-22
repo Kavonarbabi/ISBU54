@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immunotherapy — U54 Educational Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, #fffbeb 0%, var(--cream) 100%); }
+    .section-label { color: var(--amber); }
+    .therapy-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .therapy-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: white;
+      color: var(--ink-mid);
+      transition: all 0.2s;
+    }
+    .therapy-tab.active-tab {
+      background: var(--amber);
+      color: white;
+      border-color: var(--amber);
+    }
+    .therapy-panel { display: none; }
+    .therapy-panel.active { display: block; }
+    .pathway-steps {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .pathway-step {
+      flex: 1;
+      min-width: 140px;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+    .pathway-step:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+    .pathway-step:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .pathway-step + .pathway-step::before {
+      content: '→';
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-light);
+      font-size: 1.1rem;
+      z-index: 1;
+    }
+    .pathway-step-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .pathway-step-label { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+    .pathway-step-sub { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.25rem; }
+    .pathway-step.highlight-step { background: var(--amber-light); border-color: var(--amber); }
+    .pathway-step.highlight-step .pathway-step-label { color: var(--amber-dark); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">U54</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="immune.html">Immune System</a></li>
+        <li><a href="tme.html">Tumor Microenvironment</a></li>
+        <li><a href="therapy.html" class="active">Immunotherapy</a></li>
+        <li><a href="modeling.html">Modeling</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html">Home</a>
+      <a href="immune.html">Immune System</a>
+      <a href="tme.html">Tumor Microenvironment</a>
+      <a href="therapy.html">Immunotherapy</a>
+      <a href="modeling.html">Modeling</a>
+      <a href="references.html">References</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="section-label reveal">Chapter 03</div>
+        <h1 class="reveal">Immunotherapy</h1>
+        <p class="reveal">Harnessing the power of the immune system to fight cancer. Unlike chemotherapy, immunotherapy doesn't attack cancer directly — it empowers your body to do it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+
+      <div class="content-block reveal">
+        <h2>Why immunotherapy is different</h2>
+        <p>Traditional cancer treatments like chemotherapy work by targeting rapidly dividing cells — which includes cancer, but also hair follicles, gut lining, and other healthy tissues, causing well-known side effects.</p>
+        <p>Immunotherapy takes a fundamentally different approach: instead of attacking cancer directly, it either removes the brakes on your immune system or gives it better targeting tools. The result, when it works, can be remarkably durable — because the immune system can develop "memory" of the cancer cells it defeated.</p>
+
+        <div class="highlight-box" style="background: var(--amber-light); border-left-color: var(--amber);">
+          <p style="color: var(--amber-dark);">Two major categories of immunotherapy are covered in this program: immune checkpoint blockers and targeted inhibitor therapy (BRAF/MEK inhibitors).</p>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <div class="therapy-tabs">
+          <button class="therapy-tab active-tab" onclick="showTab('checkpoint')">Immune Checkpoint Blockade</button>
+          <button class="therapy-tab" onclick="showTab('targeted')">Targeted Inhibitor Therapy</button>
+          <button class="therapy-tab" onclick="showTab('combo')">Combination Approaches</button>
+        </div>
+
+        <div id="checkpoint" class="therapy-panel active">
+          <h2>Immune Checkpoint Blockade</h2>
+          <p>T cells have built-in "off switches" called checkpoints — proteins like PD-1 and CTLA-4 — that prevent them from attacking too aggressively. Under normal conditions, these checkpoints protect healthy tissue from immune overreaction.</p>
+          <p>But cancer cells are clever. They exploit these checkpoints by expressing proteins (like PD-L1) that bind to T cell receptors and essentially tell them: "Nothing to see here — don't attack me." The T cell stands down, and the tumor grows unchecked.</p>
+          <p>Checkpoint inhibitor drugs (like pembrolizumab and nivolumab) block this interaction. By preventing PD-L1 from binding to PD-1, these drugs keep T cells active and able to recognize and destroy cancer cells.</p>
+
+          <div class="pathway-steps">
+            <div class="pathway-step">
+              <div class="pathway-step-icon">🧬</div>
+              <div class="pathway-step-label">Cancer cell expresses PD-L1</div>
+              <div class="pathway-step-sub">Disguise signal</div>
+            </div>
+            <div class="pathway-step highlight-step">
+              <div class="pathway-step-icon">🚫</div>
+              <div class="pathway-step-label">PD-L1 binds PD-1 on T cell</div>
+              <div class="pathway-step-sub">T cell deactivated</div>
+            </div>
+            <div class="pathway-step">
+              <div class="pathway-step-icon">💊</div>
+              <div class="pathway-step-label">Checkpoint inhibitor blocks this</div>
+              <div class="pathway-step-sub">Drug intervention</div>
+            </div>
+            <div class="pathway-step">
+              <div class="pathway-step-icon">⚔️</div>
+              <div class="pathway-step-label">T cell stays active, attacks tumor</div>
+              <div class="pathway-step-sub">Immune response restored</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="targeted" class="therapy-panel">
+          <h2>Targeted Inhibitor Therapy (BRAF/MEK)</h2>
+          <p>About 50% of melanomas carry a specific mutation in the <em>BRAF</em> gene — specifically the V600E mutation. This mutated BRAF protein is permanently stuck in the "on" position, sending constant signals through the MAPK/ERK pathway that drive uncontrolled cell division.</p>
+          <p>BRAF inhibitors (like vemurafenib and dabrafenib) block this mutated protein. MEK inhibitors (like trametinib) target a downstream step in the same pathway. Using both together — BRAF + MEK inhibition — produces a stronger and more durable response by closing off multiple escape routes the cancer might use.</p>
+
+          <div class="pathway-steps">
+            <div class="pathway-step highlight-step">
+              <div class="pathway-step-icon">🔴</div>
+              <div class="pathway-step-label">Mutant BRAF (V600E)</div>
+              <div class="pathway-step-sub">Permanently "on"</div>
+            </div>
+            <div class="pathway-step">
+              <div class="pathway-step-icon">📡</div>
+              <div class="pathway-step-label">MEK activated</div>
+              <div class="pathway-step-sub">Signal amplified</div>
+            </div>
+            <div class="pathway-step">
+              <div class="pathway-step-icon">📡</div>
+              <div class="pathway-step-label">ERK activated</div>
+              <div class="pathway-step-sub">Growth signal</div>
+            </div>
+            <div class="pathway-step highlight-step">
+              <div class="pathway-step-icon">⚡</div>
+              <div class="pathway-step-label">Uncontrolled division</div>
+              <div class="pathway-step-sub">Cancer growth</div>
+            </div>
+          </div>
+
+          <p style="margin-top: 1rem;">Key reference: McCain J. <em>The MAPK (ERK) Pathway: Investigational Combinations for the Treatment Of BRAF-Mutated Metastatic Melanoma.</em> P T. 2013;38(2):96-108.</p>
+        </div>
+
+        <div id="combo" class="therapy-panel">
+          <h2>Why combining therapies matters</h2>
+          <p>One of the most exciting areas of current research is the sequencing and combination of immunotherapy with targeted therapy. Each approach has strengths and limitations — and used together, they may amplify each other's effects.</p>
+          <p>A landmark 2021 study (Wang et al.) showed that giving anti-PD-1/L1 immunotherapy <em>before</em> MAPK inhibitor treatment (rather than after) maximized antitumor immunity and efficacy in melanoma models. The ordering of treatments turned out to matter as much as the treatments themselves.</p>
+
+          <div class="two-col" style="margin-top: 1.5rem;">
+            <div class="compare-card compare-card--teal">
+              <h4>Checkpoint Blockade first</h4>
+              <p>Activating the immune system before targeting BRAF/MEK may allow the immune system to recognize more cancer antigens while the tumor is still relatively intact — leading to a stronger, more durable response.</p>
+            </div>
+            <div class="compare-card compare-card--coral">
+              <h4>Targeted therapy first</h4>
+              <p>BRAF/MEK inhibitors can rapidly shrink tumors but often lead to acquired resistance. The tumor may become vulnerable to immune attack as it dies — but the window may be narrow.</p>
+            </div>
+          </div>
+
+          <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--ink-light);">Wang et al. Anti-PD-1/L1 lead-in before MAPK inhibitor combination maximizes antitumor immunity and efficacy. <em>Cancer Cell.</em> 2021;39(10):1375-1387.</p>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>T cell receptor clones and tumor regions</h2>
+        <p>One research focus in this program examines how T cell receptor (TCR) clones — unique identifiers on T cells — are distributed across different regions of a tumor. The key insight: T cells with the same TCR clone can recognize and attack the tumor. When two distinct tumor regions share more TCR clones in common, it suggests a more coordinated and potentially more effective immune response against both areas.</p>
+        <p>Think of it like having soldiers who can fight on multiple fronts because they're trained to recognize the same enemy.</p>
+      </div>
+
+      <a href="modeling.html" class="next-section reveal">
+        <div>
+          <div class="next-label">Next chapter</div>
+          <div class="next-title">Agent-Based Modeling</div>
+        </div>
+        <div class="next-arrow">→</div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">U54</div>
+        <nav class="footer-nav">
+          <a href="../index.html">Home</a>
+          <a href="immune.html">Immune System</a>
+          <a href="tme.html">Tumor Microenvironment</a>
+          <a href="therapy.html">Immunotherapy</a>
+          <a href="modeling.html">Modeling</a>
+          <a href="references.html">References</a>
+        </nav>
+        <p class="footer-credit">U54 Educational Experience · NCI Grant U54CA274509</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.therapy-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.therapy-tab').forEach(t => t.classList.remove('active-tab'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active-tab');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent-Based Modeling — U54 Educational Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, #f5f3ff 0%, var(--cream) 100%); }
+    .section-label { color: var(--purple); }
+    .sim-box {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 2rem 0;
+      color: white;
+    }
+    .sim-box canvas {
+      display: block;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+    }
+    .sim-controls {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .sim-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 40px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sim-btn-primary { background: var(--teal); color: white; }
+    .sim-btn-primary:hover { background: var(--teal-dark); }
+    .sim-btn-secondary { background: rgba(255,255,255,0.1); color: white; }
+    .sim-btn-secondary:hover { background: rgba(255,255,255,0.2); }
+    .sim-legend {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .sim-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .sim-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">U54</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="immune.html">Immune System</a></li>
+        <li><a href="tme.html">Tumor Microenvironment</a></li>
+        <li><a href="therapy.html">Immunotherapy</a></li>
+        <li><a href="modeling.html" class="active">Modeling</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html">Home</a>
+      <a href="immune.html">Immune System</a>
+      <a href="tme.html">Tumor Microenvironment</a>
+      <a href="therapy.html">Immunotherapy</a>
+      <a href="modeling.html">Modeling</a>
+      <a href="references.html">References</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="section-label reveal">Chapter 04</div>
+        <h1 class="reveal">Agent-Based Modeling</h1>
+        <p class="reveal">How do scientists study a system too complex to observe directly? By building a virtual replica — and watching what happens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+
+      <div class="content-block reveal">
+        <h2>What is an agent-based model?</h2>
+        <p>An Agent-Based Model (ABM) is a computational simulation where individual "agents" — each following a set of simple rules — interact with each other and their environment. From these local interactions, complex system-wide behaviors emerge.</p>
+        <p>In cancer research, agents can represent individual immune cells, tumor cells, or signaling molecules. Each one follows rules based on real biology: a T cell might move toward a cytokine signal, attack a cancer cell when it gets close enough, or become exhausted after repeated encounters.</p>
+
+        <div class="highlight-box" style="background: var(--purple-light); border-left-color: var(--purple);">
+          <p style="color: var(--purple-dark);">ABMs are particularly useful for studying the tumor microenvironment because they can capture spatial dynamics — <em>where</em> cells are relative to each other matters, not just how many of each type exist.</p>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>Try a simple simulation</h2>
+        <p>This mini simulation below demonstrates ABM principles. Tumor cells (red) grow and spread. Immune cells (blue) move toward and attack them. Watch how the balance shifts:</p>
+
+        <div class="sim-box">
+          <canvas id="sim-canvas" width="560" height="320"></canvas>
+          <div class="sim-controls">
+            <button class="sim-btn sim-btn-primary" onclick="startSim()">▶ Start</button>
+            <button class="sim-btn sim-btn-secondary" onclick="resetSim()">↺ Reset</button>
+            <button class="sim-btn sim-btn-secondary" onclick="addImmune()">+ Add Immune Cells</button>
+          </div>
+          <div class="sim-legend">
+            <div class="sim-legend-item"><div class="sim-dot" style="background:#ef4444"></div>Tumor cell</div>
+            <div class="sim-legend-item"><div class="sim-dot" style="background:#3b82f6"></div>Immune (T) cell</div>
+            <div class="sim-legend-item"><div class="sim-dot" style="background:#22c55e"></div>Healthy cell</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>The fish schooling analogy</h2>
+        <p>One way to understand agent-based modeling is through fish schooling. Individual fish follow simple rules — stay close to neighbors, avoid crowding, align your direction — and the result is the coordinated, beautiful movement of a school of fish. No single fish is "in charge."</p>
+        <p>Similarly, the complex behavior of a tumor ecosystem emerges from the rules of individual cells. No single cell "decides" to help the tumor grow — but when thousands of cells each follow their local rules, the collective result can be a suppressive, treatment-resistant environment.</p>
+        <p>This is why ABMs are such a powerful tool: they let scientists test hypotheses about cell behavior at the individual level and observe what emerges at the population level — without needing to run a real experiment every time.</p>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>The Google Colab notebook</h2>
+        <p>The U54 team developed an interactive ABM in Python, accessible through Google Colab. This allows students and researchers to modify parameters — like immune cell kill rate, tumor growth speed, or treatment timing — and observe how the simulated tumor ecosystem responds.</p>
+        <p>This kind of computational tool bridges the gap between biological knowledge and quantitative prediction. It's a way of asking "what if?" questions in a virtual setting before investing in real experiments.</p>
+        <a href="https://colab.research.google.com/drive/158f44Fwyq5xSraeUHmkbGyQCc8PzSNrE?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 1rem;">Open the Colab Notebook →</a>
+      </div>
+
+      <div class="content-block reveal">
+        <h2>Why computational modeling matters</h2>
+        <p>Wet lab experiments — growing cells in dishes, running animal studies, conducting clinical trials — are essential but slow and expensive. A single experiment might take weeks or months. Computational models can run thousands of virtual experiments overnight, helping researchers identify the most promising directions to pursue in the lab.</p>
+        <p>As biological data gets richer (through techniques like spatial transcriptomics and single-cell sequencing), ABMs can be calibrated with real patient data — moving closer to models that could one day help personalize treatment decisions.</p>
+      </div>
+
+      <a href="references.html" class="next-section reveal">
+        <div>
+          <div class="next-label">Next</div>
+          <div class="next-title">References &amp; Further Reading</div>
+        </div>
+        <div class="next-arrow">→</div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">U54</div>
+        <nav class="footer-nav">
+          <a href="../index.html">Home</a>
+          <a href="immune.html">Immune System</a>
+          <a href="tme.html">Tumor Microenvironment</a>
+          <a href="therapy.html">Immunotherapy</a>
+          <a href="modeling.html">Modeling</a>
+          <a href="references.html">References</a>
+        </nav>
+        <p class="footer-credit">U54 Educational Experience · NCI Grant U54CA274509</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const canvas = document.getElementById('sim-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    let agents = [], animId = null, running = false;
+
+    const TUMOR_COLOR  = '#ef4444';
+    const IMMUNE_COLOR = '#3b82f6';
+    const HEALTH_COLOR = '#22c55e';
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+
+    function initAgents() {
+      agents = [];
+      // healthy cells (static background)
+      for (let i = 0; i < 40; i++) {
+        agents.push({ type: 'healthy', x: rand(10, W-10), y: rand(10, H-10), r: 4 });
+      }
+      // tumor seed
+      for (let i = 0; i < 8; i++) {
+        agents.push({ type: 'tumor', x: rand(W*0.3, W*0.7), y: rand(H*0.3, H*0.7), r: 5, vx: rand(-0.4,0.4), vy: rand(-0.4,0.4), growTimer: 0 });
+      }
+      // immune cells
+      for (let i = 0; i < 12; i++) {
+        agents.push({ type: 'immune', x: rand(10, W-10), y: rand(10, H-10), r: 4.5, vx: rand(-1,1), vy: rand(-1,1), energy: 100 });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      for (const a of agents) {
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        if (a.type === 'tumor') {
+          ctx.fillStyle = TUMOR_COLOR;
+          ctx.shadowColor = TUMOR_COLOR;
+          ctx.shadowBlur = 6;
+        } else if (a.type === 'immune') {
+          ctx.fillStyle = IMMUNE_COLOR;
+          ctx.shadowColor = IMMUNE_COLOR;
+          ctx.shadowBlur = 6;
+        } else {
+          ctx.fillStyle = 'rgba(34,197,94,0.35)';
+          ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function step() {
+      const tumors  = agents.filter(a => a.type === 'tumor');
+      const immune  = agents.filter(a => a.type === 'immune');
+      const toRemove = new Set();
+
+      // Tumor: move, grow
+      for (const t of tumors) {
+        t.x = Math.max(t.r, Math.min(W-t.r, t.x + t.vx));
+        t.y = Math.max(t.r, Math.min(H-t.r, t.y + t.vy));
+        if (t.x <= t.r || t.x >= W-t.r) t.vx *= -1;
+        if (t.y <= t.r || t.y >= H-t.r) t.vy *= -1;
+        t.growTimer++;
+        if (t.growTimer > 80 && tumors.length < 60 && Math.random() < 0.03) {
+          agents.push({ type: 'tumor', x: t.x + rand(-15,15), y: t.y + rand(-15,15), r: 5, vx: rand(-0.5,0.5), vy: rand(-0.5,0.5), growTimer: 0 });
+          t.growTimer = 0;
+        }
+      }
+
+      // Immune: chase nearest tumor
+      for (const im of immune) {
+        if (tumors.length === 0) {
+          im.vx += rand(-0.2, 0.2);
+          im.vy += rand(-0.2, 0.2);
+        } else {
+          let nearest = null, minDist = Infinity;
+          for (const t of tumors) {
+            const d = Math.hypot(t.x - im.x, t.y - im.y);
+            if (d < minDist) { minDist = d; nearest = t; }
+          }
+          if (nearest) {
+            const angle = Math.atan2(nearest.y - im.y, nearest.x - im.x);
+            im.vx += Math.cos(angle) * 0.15;
+            im.vy += Math.sin(angle) * 0.15;
+            if (minDist < im.r + nearest.r + 2) {
+              toRemove.add(nearest);
+              im.energy -= 20;
+              if (im.energy <= 0) toRemove.add(im);
+            }
+          }
+        }
+        const speed = Math.hypot(im.vx, im.vy);
+        if (speed > 1.8) { im.vx = (im.vx/speed)*1.8; im.vy = (im.vy/speed)*1.8; }
+        im.x = Math.max(im.r, Math.min(W-im.r, im.x + im.vx));
+        im.y = Math.max(im.r, Math.min(H-im.r, im.y + im.vy));
+        if (im.x <= im.r || im.x >= W-im.r) im.vx *= -1;
+        if (im.y <= im.r || im.y >= H-im.r) im.vy *= -1;
+      }
+
+      agents = agents.filter(a => !toRemove.has(a));
+    }
+
+    function loop() {
+      step();
+      draw();
+      if (running) animId = requestAnimationFrame(loop);
+    }
+
+    function startSim() {
+      if (running) { running = false; cancelAnimationFrame(animId); return; }
+      running = true;
+      loop();
+    }
+
+    function resetSim() {
+      running = false;
+      cancelAnimationFrame(animId);
+      initAgents();
+      draw();
+    }
+
+    function addImmune() {
+      for (let i = 0; i < 8; i++) {
+        agents.push({ type: 'immune', x: rand(10,W-10), y: rand(10,H-10), r: 4.5, vx: rand(-1,1), vy: rand(-1,1), energy: 100 });
+      }
+      if (!running) draw();
+    }
+
+    initAgents();
+    draw();
+  </script>
+</body>
+</html>
